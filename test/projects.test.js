@@ -1,0 +1,7 @@
+"use strict";
+const test=require("node:test");const assert=require("node:assert/strict");const projects=require("./projects.js");
+const get=id=>projects.find(p=>p.id===id);
+test("SLA deadline uses elapsed UTC hours",()=>{const r=get("sla").run({received:"2026-12-01T09:00",review:"2026-12-01T10:00",sla:4});assert.match(r.rows[0][1],/13:00/);assert.equal(r.rows[1][1],"Within SLA");});
+test("SLA rejects invalid and reversed timestamps",()=>{assert.throws(()=>get("sla").run({received:"bad",review:"2026-12-01T10:00",sla:4}));assert.throws(()=>get("sla").run({received:"2026-12-01T10:00",review:"2026-12-01T09:00",sla:4}));assert.throws(()=>get("sla").run({received:"2026-12-01T09:00",review:"2026-12-01T10:00",sla:0}));});
+test("capacity estimates tickets and validates integer counts",()=>{const r=get("capacity").run({agents:2,hours:8,focus:75,handle:12,newCount:30,backlog:10});assert.equal(r.rows[1][1],"60");assert.equal(r.rows[2][1],"0");assert.throws(()=>get("capacity").run({agents:1.5,hours:8,focus:75,handle:12,newCount:0,backlog:0}));});
+test("QA weights and critical override are applied",()=>{const r=get("qa").run({accuracy:100,resolution:100,communication:100,process:100,critical:"yes"});assert.equal(r.rows[0][1],"100%");assert.equal(r.rows[1][1],"Critical failure review");assert.throws(()=>get("qa").run({accuracy:101,resolution:100,communication:100,process:100,critical:"no"}));});
