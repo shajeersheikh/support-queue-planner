@@ -1,9 +1,75 @@
+<div align="center">
+
 # Support Queue Planner
 
-Estimate ticket deadlines, queue capacity and support quality scores.
+**A lightweight toolkit for support capacity, SLA timing, and quality analysis.**
 
-Download or clone this repository, open `index.html` in your browser, select a tool and choose **Run analysis**. Change the sample inputs to try another scenario.
+![License](https://img.shields.io/badge/License-Apache--2.0-34d399?style=for-the-badge)
+![Runtime](https://img.shields.io/badge/Runtime-Browser-111827?style=for-the-badge)
+![Data](https://img.shields.io/badge/Data-Synthetic-0f766e?style=for-the-badge)
 
-In the queue capacity sample, 7 agents at 75% availability can resolve 210 tickets against demand of 225, leaving 15 tickets.
+</div>
 
-Adapted from [Operations Lab](https://github.com/shajeersheikh/operations-lab). Uses simplified rules and synthetic data. Apache License 2.0.
+---
+
+## What it does
+
+Support Queue Planner brings together three practical support-operations utilities:
+
+- **SLA Deadline Calculator** — estimate response deadlines using elapsed-time inputs.
+- **Ticket Queue Capacity Planner** — compare estimated handling capacity with incoming demand.
+- **Support QA Scorecard** — calculate weighted quality results from a scorecard.
+
+It is designed for support-team planning exercises and operational learning, not as a replacement for a live helpdesk or workforce-management platform.
+
+## Run locally
+
+No build step, package installation, account, or external service is required.
+
+```bash
+git clone https://github.com/shajeersheikh/support-queue-planner.git
+cd support-queue-planner
+```
+
+Open `index.html` in a modern browser, select a tool, adjust the synthetic inputs, and choose **Run analysis**.
+
+## Example scenario
+
+The included queue-capacity example uses:
+
+| Input | Example |
+| --- | ---: |
+| Agents | 7 |
+| Availability | 75% |
+| Estimated demand | 225 tickets |
+| Estimated capacity | 210 tickets |
+| Remaining backlog | 15 tickets |
+
+These values are illustrative and should be replaced with actual, validated operating assumptions before using the model for staffing decisions.
+
+## How to use the outputs
+
+1. Replace the sample inputs with a clearly defined scenario.
+2. Check assumptions such as handling time, availability, working hours, and SLA policy.
+3. Run the analysis.
+4. Compare the result with the source queue and the team's actual operating rules.
+
+## Scope and limitations
+
+- Uses simplified calculations and synthetic sample data.
+- Does not connect to Zendesk, Freshdesk, Jira, or another ticketing system.
+- Does not ingest live tickets or employee performance records.
+- SLA outcomes depend on the policy and calendar assumptions supplied by the user.
+- Capacity estimates are planning aids, not staffing guarantees.
+
+## Related work
+
+Part of the [Operations Lab](https://github.com/shajeersheikh/operations-lab) collection of ERP, retail, and support-operation tools.
+
+## Feedback
+
+Open an issue with the scenario, synthetic inputs, expected output, and observed output.
+
+## License
+
+Released under the [Apache License 2.0](LICENSE).
