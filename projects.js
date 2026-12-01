@@ -75,7 +75,7 @@ const projects = [
   ,{
     id:"handover",group:"Support",title:"Shift Handover Summary",
     description:"Turn a simple ticket export into a handover snapshot: status counts, urgent work, and unresolved ownership gaps.",
-    fields:[area("tickets","Ticket rows (one per line)","INC-101,urgent,open,Ana\\nINC-102,high,pending,unassigned\\nINC-103,normal,resolved,Bilal","Format: ticket ID, priority (low/normal/high/urgent), status (open/pending/resolved), owner. Use unassigned when no owner is set.")],
+    fields:[area("tickets","Ticket rows (one per line)","INC-101,urgent,open,Ana\nINC-102,high,pending,unassigned\nINC-103,normal,resolved,Bilal","Format: ticket ID, priority (low/normal/high/urgent), status (open/pending/resolved), owner. Use unassigned when no owner is set.")],
     run({tickets}){
       const records = lines(tickets,4);
       const seen = new Set();
