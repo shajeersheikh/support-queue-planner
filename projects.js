@@ -72,5 +72,37 @@ const projects = [
       return {headers:["Metric","Result"],rows:[["Weighted QA score",number(score)+"%"],["Decision",critical==="yes"?"Critical failure review":score>=85?"Pass":"Coaching needed"],["Pass threshold","85%"],["Weights","Accuracy 35%, resolution 30%, communication 20%, process 15%"]]};
     }
   }
+  ,{
+    id:"handover",group:"Support",title:"Shift Handover Summary",
+    description:"Turn a simple ticket export into a handover snapshot: status counts, urgent work, and unresolved ownership gaps.",
+    fields:[area("tickets","Ticket rows (one per line)","INC-101,urgent,open,Ana\\nINC-102,high,pending,unassigned\\nINC-103,normal,resolved,Bilal","Format: ticket ID, priority (low/normal/high/urgent), status (open/pending/resolved), owner. Use unassigned when no owner is set.")],
+    run({tickets}){
+      const records = lines(tickets,4);
+      const seen = new Set();
+      const validPriorities = new Set(["low","normal","high","urgent"]);
+      const validStatuses = new Set(["open","pending","resolved"]);
+      const rows = records.map(([id,priority,status,owner],index)=>{
+        const key=id.toLowerCase();
+        if(seen.has(key)) throw Error("Duplicate ticket ID in row "+(index+1)+".");
+        seen.add(key);
+        const p=priority.toLowerCase(), s=status.toLowerCase();
+        if(!validPriorities.has(p)) throw Error("Use low, normal, high, or urgent priority in row "+(index+1)+".");
+        if(!validStatuses.has(s)) throw Error("Use open, pending, or resolved status in row "+(index+1)+".");
+        return {id,priority:p,status:s,owner:owner.toLowerCase()};
+      });
+      const unresolved=rows.filter(ticket=>ticket.status!=="resolved");
+      const count=(predicate)=>rows.filter(predicate).length;
+      return {headers:["Handover metric","Tickets"],rows:[
+        ["Total tickets",String(rows.length)],
+        ["Open",String(count(ticket=>ticket.status==="open"))],
+        ["Pending",String(count(ticket=>ticket.status==="pending"))],
+        ["Resolved",String(count(ticket=>ticket.status==="resolved"))],
+        ["Urgent unresolved",String(unresolved.filter(ticket=>ticket.priority==="urgent").length)],
+        ["High-priority unresolved",String(unresolved.filter(ticket=>ticket.priority==="high").length)],
+        ["Unassigned unresolved",String(unresolved.filter(ticket=>ticket.owner==="unassigned").length)]
+      ]};
+    }
+  }
+
 ];
 if (typeof module !== "undefined") module.exports = projects;
