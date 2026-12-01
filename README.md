@@ -14,11 +14,12 @@
 
 ## What it does
 
-Support Queue Planner brings together three practical support-operations utilities:
+Support Queue Planner brings together four practical support-operations utilities:
 
 - **SLA Deadline Calculator** — estimate response deadlines using elapsed-time inputs.
 - **Ticket Queue Capacity Planner** — compare estimated handling capacity with incoming demand.
 - **Support QA Scorecard** — calculate weighted quality results from a scorecard.
+- **Shift Handover Summary** — turn ticket rows into a handover snapshot of status, urgent work, and unassigned ownership.
 
 It is designed for support-team planning exercises and operational learning, not as a replacement for a live helpdesk or workforce-management platform.
 
@@ -32,6 +33,19 @@ cd support-queue-planner
 ```
 
 Open `index.html` in a modern browser, select a tool, adjust the synthetic inputs, and choose **Run analysis**.
+
+## Shift handover input
+
+Paste one ticket per line using four comma-separated fields:
+
+```text
+Ticket ID, priority, status, owner
+INC-101,urgent,open,Ana
+INC-102,high,pending,unassigned
+INC-103,normal,resolved,Bilal
+```
+
+The summary reports ticket totals by status, urgent and high-priority unresolved work, and unresolved tickets without an assigned owner. Use synthetic or anonymized data; this utility does not connect to a helpdesk.
 
 ## Example scenario
 
