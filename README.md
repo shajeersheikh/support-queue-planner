@@ -2,7 +2,7 @@
 
 # Support Queue Planner
 
-**A lightweight toolkit for support capacity, SLA timing, and quality analysis.**
+**A browser-based support operations toolkit for SLA deadlines, ticket capacity, QA scoring, and shift handovers.**
 
 ![License](https://img.shields.io/badge/License-Apache--2.0-34d399?style=for-the-badge)
 ![Runtime](https://img.shields.io/badge/Runtime-Browser-111827?style=for-the-badge)
