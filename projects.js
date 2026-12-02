@@ -41,11 +41,12 @@ const projects = [
       const target = Number(sla);
       if (!Number.isFinite(start) || !Number.isFinite(checked)) throw Error("Enter valid ticket and check times.");
       if (!Number.isFinite(target) || target <= 0) throw Error("SLA target must be greater than zero hours.");
+      if (target > 8760) throw Error("SLA target must not exceed 8,760 hours (one year).");
       if (checked < start) throw Error("Check time must be on or after the ticket creation time.");
       const deadline = new Date(start+target*3600000);
       if (!Number.isFinite(+deadline)) throw Error("SLA deadline is outside the supported date range.");
       const minutes = (deadline-checked)/60000;
-      return {headers:["Metric","Result"],rows:[["Deadline (UTC)",deadline.toISOString().slice(0,16).replace("T"," ")],["Status",minutes < 0 ? "Breached" : minutes === 0 ? "Due now" : "Within SLA"],[minutes < 0 ? "Minutes overdue" : "Minutes remaining",number(Math.abs(minutes))]]};
+      return {headers:["Metric","Result"],rows:[["Deadline (UTC)",(iso=>iso.slice(0,16)+(iso.slice(17,19)==="00"?"":iso.slice(16,19))).call(null,deadline.toISOString()).replace("T"," ")],["Status",minutes < 0 ? "Breached" : minutes === 0 ? "Due now" : "Within SLA"],[minutes < 0 ? "Minutes overdue" : "Minutes remaining",number(Math.abs(minutes))]]};
     }},
   {
     id:"capacity",group:"Support",title:"Ticket Queue Capacity Planner",
@@ -68,7 +69,8 @@ const projects = [
     run({accuracy,resolution,communication,process,critical}){
       if (![accuracy,resolution,communication,process].every(value => Number.isFinite(value) && value >= 0 && value <= 100)) throw Error("Each QA score must be between 0 and 100.");
       if (!["yes","no"].includes(critical)) throw Error("Select whether a critical policy failure occurred.");
-      const score = (accuracy*35+resolution*30+communication*20+process*15)/100;
+      // Round first so the decision uses the same value that is displayed (84.99 must not show 85% yet fail).
+      const score = Math.round((accuracy*35+resolution*30+communication*20+process*15))/100;
       return {headers:["Metric","Result"],rows:[["Weighted QA score",number(score)+"%"],["Decision",critical==="yes"?"Critical failure review":score>=85?"Pass":"Coaching needed"],["Pass threshold","85%"],["Weights","Accuracy 35%, resolution 30%, communication 20%, process 15%"]]};
     }
   }
